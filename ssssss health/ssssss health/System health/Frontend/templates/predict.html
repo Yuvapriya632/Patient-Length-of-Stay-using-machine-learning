@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prediction Page | Prediction System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      background: url('/static/3.jpg') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Inter', sans-serif;
+      color: #1f2937;
+    }
+    .navbar {
+      backdrop-filter: blur(10px);
+      background-color: rgba(17, 24, 39, 0.9);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+    .form-container {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .form-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+    }
+    button {
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="animate-[fadeIn_1s] flex items-center justify-center">
+  <!-- Navbar -->
+  <header class="navbar py-4 px-6 flex justify-between items-center">
+    <div class="navbar-brand">
+      <h1 class="text-2xl font-bold tracking-tight text-white">Prediction System</h1>
+    </div>
+    <nav class="flex space-x-6">
+      <a href="/logout" class="text-lg text-white hover:text-blue-300 transition-colors duration-200">Logout</a>
+    </nav>
+  </header>
+
+  <!-- Prediction Form -->
+  <div class="form-container p-8 rounded-2xl max-w-lg w-full text-center animate-[slideIn_0.8s_ease-in-out] mt-24">
+    <h2 class="text-2xl font-extrabold tracking-tight mb-6 text-gray-800">Enter Data for Prediction</h2>
+    <form action="/predict" method="POST" class="flex flex-col gap-4">
+      <div>
+        <label for="City_Code_Hospital" class="block text-sm font-medium text-gray-700 mb-2">City Code Hospital</label>
+        <input type="number" id="City_Code_Hospital" name="City_Code_Hospital" required class="p-3 rounded-lg bg-white border border-gray-300 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 w-full"/>
+      </div>
+      <div>
+        <label for="Hospital_code" class="block text-sm font-medium text-gray-700 mb-2">Hospital Code</label>
+        <input type="number" id="Hospital_code" name="Hospital_code" required class="p-3 rounded-lg bg-white border border-gray-300 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 w-full"/>
+      </div>
+      <div>
+        <label for="Available_Extra_Rooms_in_Hospital" class="block text-sm font-medium text-gray-700 mb-2">Available Extra Rooms</label>
+        <input type="number" id="Available_Extra_Rooms_in_Hospital" name="Available_Extra_Rooms_in_Hospital" required class="p-3 rounded-lg bg-white border border-gray-300 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 w-full"/>
+      </div>
+      <div>
+        <label for="Visitors_with_Patient" class="block text-sm font-medium text-gray-700 mb-2">Visitors with Patient</label>
+        <input type="number" id="Visitors_with_Patient" name="Visitors_with_Patient" required class="p-3 rounded-lg bg-white border border-gray-300 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 w-full"/>
+      </div>
+      <div>
+        <label for="Admission_Deposit" class="block text-sm font-medium text-gray-700 mb-2">Admission Deposit</label>
+        <input type="number" id="Admission_Deposit" name="Admission_Deposit" required class="p-3 rounded-lg bg-white border border-gray-300 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-blue-500 w-full"/>
+      </div>
+      <button type="submit" class="bg-blue-600 text-white font-semibold py-3 px-8 rounded-lg hover:bg-blue-700 mt-4">Predict</button>
+    </form>
+  </div>
+</body>
+</html>

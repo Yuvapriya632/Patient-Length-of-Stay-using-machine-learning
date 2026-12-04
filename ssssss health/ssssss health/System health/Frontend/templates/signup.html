@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Signup | Prediction System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      background: url('/static/7.jpg') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Inter', sans-serif;
+      color: white;
+    }
+    .navbar {
+      backdrop-filter: blur(10px);
+      background-color: rgba(17, 24, 39, 0.9);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+    .container {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+    }
+    button {
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="animate-[fadeIn_1s] flex items-center justify-center">
+  <!-- Navbar -->
+  <header class="navbar py-4 px-6 flex justify-between items-center">
+    <div class="navbar-brand">
+      <h1 class="text-2xl font-bold tracking-tight">Prediction System</h1>
+    </div>
+    <nav class="flex space-x-6">
+      <a href="/" class="text-lg hover:text-blue-300 transition-colors duration-200">Home</a>
+      <a href="/predict" class="text-lg hover:text-blue-300 transition-colors duration-200">Prediction</a>
+      <a href="/login" class="text-lg hover:text-blue-300 transition-colors duration-200">Login</a>
+      <a href="/signup" class="text-lg hover:text-blue-300 transition-colors duration-200">Signup</a>
+    </nav>
+  </header>
+
+  <!-- Signup Form -->
+  <div class="container p-8 rounded-2xl max-w-md text-center animate-[slideIn_0.8s_ease-in-out]">
+    <h1 class="text-3xl font-extrabold tracking-tight mb-6">Create Your Account</h1>
+    <form action="/signup" method="POST" class="flex flex-col gap-4">
+      <input type="text" name="username" placeholder="Username" required class="p-3 rounded-lg bg-white bg-opacity-10 border border-gray-300 text-white placeholder-gray-400 focus:outline-none focus:border-blue-500"/>
+      <input type="email" name="email" placeholder="Email" required class="p-3 rounded-lg bg-white bg-opacity-10 border border-gray-300 text-white placeholder-gray-400 focus:outline-none focus:border-blue-500"/>
+      <input type="password" name="password" placeholder="Password" required class="p-3 rounded-lg bg-white bg-opacity-10 border border-gray-300 text-white placeholder-gray-400 focus:outline-none focus:border-blue-500"/>
+      <button type="submit" class="bg-blue-600 text-white font-semibold py-3 px-8 rounded-lg hover:bg-blue-700">Sign Up</button>
+    </form>
+  </div>
+</body>
+</html>
