@@ -31,7 +31,7 @@ The dataset is used for training and developing the Machine Learning-based patie
 | Programming Language | Python |
 | Machine Learning | Scikit-learn (verify actual library) |
 | Backend | Flask |
-| Frontend | HTML, CSS, JavaScript |
+| Frontend | HTML |
 | Model Storage | Pickle (.pkl) |
 | Dataset | Kaggle |
 | Version Control | Git & GitHub |
